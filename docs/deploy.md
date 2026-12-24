@@ -2,8 +2,11 @@
 
 Bu belge, uygulamayı Vercel üzerinde yönetilen bir PostgreSQL (Supabase veya Neon)
 ile yayına almak için hazırlanan dosyaları ve adımları anlatır.
-**Durum:** şema ve RLS dosyaları hazırdır; dağıtım ve bulut veritabanı kurulumu
-hesap/anahtar gerektirdiği için bu ortamda yapılmamıştır.
+
+**Canlı durum:** https://uzio.vercel.app (Vercel, `ikraelif065-lang/uzio` deposundan).
+Veritabanı: Supabase `rrfhauaduwtvchwiocvy` — `db/postgres/schema.sql` + `rls.sql`
+uygulandı. Veri katmanı `DATABASE_URL` tanımlıysa PostgreSQL'e, değilse yerel
+SQLite'a bağlanır. Ödeme kapalı (`PAYMENT_PROVIDER=none`); test modu üretimde kapalıdır.
 
 ## 1. Hazır dosyalar
 
