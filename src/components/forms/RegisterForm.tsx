@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -54,9 +54,9 @@ const DOCUMENT_TYPES = [
 ];
 
 function validateDocument(file: File | null): string | undefined {
-  if (!file) return "EÄŸitim belgeni veya sertifikanÄ± seÃ§.";
+  if (!file) return "Eğitim belgeni veya sertifikanı seç.";
   if (!DOCUMENT_TYPES.includes(file.type)) {
-    return "YalnÄ±zca PDF, JPG, PNG veya WEBP yÃ¼kleyebilirsin.";
+    return "Yalnızca PDF, JPG, PNG veya WEBP yükleyebilirsin.";
   }
   if (file.size > DOCUMENT_MAX_BYTES) {
     return "Belge en fazla 5 MB olabilir.";
@@ -72,14 +72,14 @@ const roleOptions: {
 }[] = [
   {
     id: "customer",
-    title: "MÃ¼ÅŸteriyim",
-    description: "Uzman keÅŸfet, hizmetleri incele ve randevu oluÅŸtur.",
+    title: "Müşteriyim",
+    description: "Uzman keşfet, hizmetleri incele ve randevu oluştur.",
     icon: UserRound,
   },
   {
     id: "expert",
-    title: "UzmanÄ±m",
-    description: "Kendi dijital maÄŸazanÄ± aÃ§, hizmetlerini sun.",
+    title: "Uzmanım",
+    description: "Kendi dijital mağazanı aç, hizmetlerini sun.",
     icon: Briefcase,
   },
 ];
@@ -112,51 +112,51 @@ export function RegisterForm({
     const nextErrors: Errors = {};
 
     if (name.trim().length < 3 || name.trim().split(/\s+/).length < 2) {
-      nextErrors.name = "Ad ve soyadÄ±nÄ± gir.";
+      nextErrors.name = "Ad ve soyadını gir.";
     }
     if (!email.trim()) {
       nextErrors.email = "E-posta adresini gir.";
     } else if (!emailPattern.test(email.trim())) {
-      nextErrors.email = "GeÃ§erli bir e-posta adresi gir.";
+      nextErrors.email = "Geçerli bir e-posta adresi gir.";
     }
     if (phone.trim()) {
       const digits = phone.replace(/\D/g, "");
       if (!phonePattern.test(digits)) {
-        nextErrors.phone = "GeÃ§erli bir telefon numarasÄ± gir. Ã–rn: 05xx xxx xx xx";
+        nextErrors.phone = "Geçerli bir telefon numarası gir. Örn: 05xx xxx xx xx";
       }
     }
     if (!password) {
-      nextErrors.password = "Bir ÅŸifre belirle.";
+      nextErrors.password = "Bir şifre belirle.";
     } else if (password.length < 8) {
-      nextErrors.password = "Åifre en az 8 karakter olmalÄ±.";
+      nextErrors.password = "Şifre en az 8 karakter olmalı.";
     }
     if (!confirm) {
-      nextErrors.confirm = "Åifreni tekrar gir.";
+      nextErrors.confirm = "Şifreni tekrar gir.";
     } else if (confirm !== password) {
-      nextErrors.confirm = "Åifreler eÅŸleÅŸmiyor.";
+      nextErrors.confirm = "Şifreler eşleşmiyor.";
     }
 
     if (role === "expert") {
       if (!category) {
-        nextErrors.category = "Bir kategori seÃ§.";
+        nextErrors.category = "Bir kategori seç.";
       }
       if (expertise.trim().length < 2) {
-        nextErrors.expertise = "UzmanlÄ±k alanÄ±nÄ± yaz.";
+        nextErrors.expertise = "Uzmanlık alanını yaz.";
       }
       if (!tcNo.trim()) {
-        nextErrors.tcNo = "T.C. kimlik numaranÄ± gir.";
+        nextErrors.tcNo = "T.C. kimlik numaranı gir.";
       } else if (!isValidTcKimlik(tcNo)) {
-        nextErrors.tcNo = "GeÃ§erli bir T.C. kimlik numarasÄ± gir (11 hane).";
+        nextErrors.tcNo = "Geçerli bir T.C. kimlik numarası gir (11 hane).";
       }
       if (school.trim().length < 2) {
-        nextErrors.school = "Mezun olduÄŸun okulu veya belge veren kurumu yaz.";
+        nextErrors.school = "Mezun olduğun okulu veya belge veren kurumu yaz.";
       }
       const documentError = validateDocument(documentFile);
       if (documentError) nextErrors.document = documentError;
     }
 
     if (!terms) {
-      nextErrors.terms = "Devam etmek iÃ§in koÅŸullarÄ± kabul etmelisin.";
+      nextErrors.terms = "Devam etmek için koşulları kabul etmelisin.";
     }
 
     return nextErrors;
@@ -216,18 +216,18 @@ export function RegisterForm({
       if (!response.ok || !data?.ok) {
         if (data?.errors) {
           setErrors(data.errors as Errors);
-          setFormError("LÃ¼tfen iÅŸaretli alanlarÄ± kontrol et.");
+          setFormError("Lütfen işaretli alanları kontrol et.");
         } else if (response.status === 409) {
           setErrors({ email: "Bu e-posta adresiyle bir hesap zaten var." });
         } else {
-          setFormError(data?.message ?? "KayÄ±t tamamlanamadÄ±. LÃ¼tfen tekrar dene.");
+          setFormError(data?.message ?? "Kayıt tamamlanamadı. Lütfen tekrar dene.");
         }
         return;
       }
       router.push(role === "expert" ? "/uzman-paneli" : "/panelim");
       router.refresh();
     } catch {
-      setFormError("Sunucuya ulaÅŸÄ±lamadÄ±. LÃ¼tfen tekrar dene.");
+      setFormError("Sunucuya ulaşılamadı. Lütfen tekrar dene.");
     } finally {
       setPending(false);
     }
@@ -255,12 +255,12 @@ export function RegisterForm({
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <fieldset>
           <legend className="mb-2.5 text-sm font-medium text-brand-950">
-            NasÄ±l kayÄ±t olmak istersin?
+            Nasıl kayıt olmak istersin?
           </legend>
           <div
             className="grid gap-3 sm:grid-cols-2"
             role="radiogroup"
-            aria-label="Hesap tÃ¼rÃ¼"
+            aria-label="Hesap türü"
           >
             {roleOptions.map((option) => {
               const isActive = role === option.id;
@@ -324,7 +324,7 @@ export function RegisterForm({
             autoComplete="name"
             value={name}
             onChange={(event) => setName(event.target.value)}
-            placeholder="Ã–rn: Elif YÄ±lmaz"
+            placeholder="Örn: Elif Yılmaz"
             aria-invalid={errors.name ? "true" : undefined}
             aria-describedby={describedBy("name")}
             className={inputClasses}
@@ -357,7 +357,7 @@ export function RegisterForm({
             id="register-phone"
             label="Telefon"
             error={errors.phone}
-            hint="Ä°steÄŸe baÄŸlÄ±"
+            hint="İsteğe bağlı"
           >
             <div className="relative">
               <Phone
@@ -383,7 +383,7 @@ export function RegisterForm({
         <div className="grid gap-5 sm:grid-cols-2">
           <FormField
             id="register-password"
-            label="Åifre"
+            label="Şifre"
             error={errors.password}
             hint="En az 8 karakter"
             required
@@ -400,7 +400,7 @@ export function RegisterForm({
                 autoComplete="new-password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                placeholder="••••••••"
                 aria-invalid={errors.password ? "true" : undefined}
                 aria-describedby={describedBy("password", "register-password-hint")}
                 className={cn(inputClasses, "pl-11 pr-12")}
@@ -408,7 +408,7 @@ export function RegisterForm({
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                aria-label={showPassword ? "Åifreyi gizle" : "Åifreyi gÃ¶ster"}
+                aria-label={showPassword ? "Şifreyi gizle" : "Şifreyi göster"}
                 aria-pressed={showPassword}
                 className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
               >
@@ -423,7 +423,7 @@ export function RegisterForm({
 
           <FormField
             id="register-confirm"
-            label="Åifre tekrarÄ±"
+            label="Şifre tekrarı"
             error={errors.confirm}
             required
           >
@@ -439,7 +439,7 @@ export function RegisterForm({
                 autoComplete="new-password"
                 value={confirm}
                 onChange={(event) => setConfirm(event.target.value)}
-                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                placeholder="••••••••"
                 aria-invalid={errors.confirm ? "true" : undefined}
                 aria-describedby={describedBy("confirm")}
                 className={cn(inputClasses, "pl-11")}
@@ -471,7 +471,7 @@ export function RegisterForm({
                   aria-describedby={describedBy("category")}
                   className={selectClasses}
                 >
-                  <option value="">Kategori seÃ§</option>
+                  <option value="">Kategori seç</option>
                   {categories.map((item) => (
                     <option key={item.slug} value={item.slug}>
                       {item.name}
@@ -480,14 +480,14 @@ export function RegisterForm({
                 </select>
               </FormField>
 
-              <FormField id="register-expertise" label="UzmanlÄ±k alanÄ±" error={errors.expertise} required>
+              <FormField id="register-expertise" label="Uzmanlık alanı" error={errors.expertise} required>
                 <input
                   id="register-expertise"
                   name="expertise"
                   type="text"
                   value={expertise}
                   onChange={(event) => setExpertise(event.target.value)}
-                  placeholder="Ã–rn: Klinik Psikolog"
+                  placeholder="Örn: Klinik Psikolog"
                   aria-invalid={errors.expertise ? "true" : undefined}
                   aria-describedby={describedBy("expertise")}
                   className={inputClasses}
@@ -497,9 +497,9 @@ export function RegisterForm({
 
             <FormField
               id="register-tcNo"
-              label="T.C. kimlik numarasÄ±"
+              label="T.C. kimlik numarası"
               error={errors.tcNo}
-              hint="YalnÄ±zca kimlik doÄŸrulamasÄ± iÃ§in kullanÄ±lÄ±r; profilde gÃ¶sterilmez."
+              hint="Yalnızca kimlik doğrulaması için kullanılır; profilde gösterilmez."
               required
             >
               <input
@@ -530,12 +530,12 @@ export function RegisterForm({
                   onChange={(event) => setExperience(event.target.value)}
                   className={selectClasses}
                 >
-                  <option value="">Deneyim yÄ±lÄ± seÃ§</option>
-                  <option value="0-1">1 yÄ±ldan az</option>
-                  <option value="1-3">1 â€“ 3 yÄ±l</option>
-                  <option value="3-5">3 â€“ 5 yÄ±l</option>
-                  <option value="5-10">5 â€“ 10 yÄ±l</option>
-                  <option value="10+">10 yÄ±l ve Ã¼zeri</option>
+                  <option value="">Deneyim yılı seç</option>
+                  <option value="0-1">1 yıldan az</option>
+                  <option value="1-3">1 – 3 yıl</option>
+                  <option value="3-5">3 – 5 yıl</option>
+                  <option value="5-10">5 – 10 yıl</option>
+                  <option value="10+">10 yıl ve üzeri</option>
                 </select>
               </FormField>
 
@@ -551,7 +551,7 @@ export function RegisterForm({
                   type="text"
                   value={school}
                   onChange={(event) => setSchool(event.target.value)}
-                  placeholder="Ã–rn: Ä°stanbul Ãœniversitesi"
+                  placeholder="Örn: İstanbul Üniversitesi"
                   aria-invalid={errors.school ? "true" : undefined}
                   aria-describedby={describedBy("school")}
                   className={inputClasses}
@@ -562,9 +562,9 @@ export function RegisterForm({
             <div>
               <FormField
                 id="register-document"
-                label="EÄŸitim belgesi / diploma / sertifika"
+                label="Eğitim belgesi / diploma / sertifika"
                 error={errors.document}
-                hint="PDF, JPG, PNG veya WEBP Â· en fazla 5 MB"
+                hint="PDF, JPG, PNG veya WEBP · en fazla 5 MB"
                 required
               >
                 <input
@@ -592,11 +592,9 @@ export function RegisterForm({
               <div className="mt-2 flex items-start gap-2 rounded-xl border border-amber-200/70 bg-amber-50/70 px-3 py-2.5 text-xs leading-relaxed text-amber-900">
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>
-                  <strong className="font-semibold">Belge yÃ¼kleme henÃ¼z aktif deÄŸil.</strong>{" "}
-                  Dosya seÃ§imi yalnÄ±zca Ã¶nizleme amaÃ§lÄ±dÄ±r; hiÃ§bir belge
-                  sunucuya gÃ¶nderilmez veya kaydedilmez. YayÄ±na alÄ±ndÄ±ÄŸÄ±nda
-                  belgeler UZIO ekibi tarafÄ±ndan incelenip &ldquo;DoÄŸrulanmÄ±ÅŸ
-                  uzman&rdquo; rozetiyle profiline yansÄ±tÄ±lacak.
+                  <strong className="font-semibold">Belgen yalnızca doğrulama için kullanılır.</strong>{" "}
+                  Profilde gösterilmez. UZIO ekibi belgeni inceler ve onaylarsa
+                  profilin &ldquo;Doğrulanmış uzman&rdquo; rozetiyle yayına alınır.
                 </span>
               </div>
             </div>
@@ -616,7 +614,7 @@ export function RegisterForm({
               className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
             />
             <span>
-              KullanÄ±m koÅŸullarÄ±nÄ± ve gizlilik politikasÄ±nÄ± okudum, kabul
+              Kullanım koşullarını ve gizlilik politikasını okudum, kabul
               ediyorum.
             </span>
           </label>
@@ -632,23 +630,23 @@ export function RegisterForm({
         </div>
 
         <Button type="submit" size="md" className="w-full">
-          {role === "expert" ? "Uzman olarak kayÄ±t ol" : "KayÄ±t ol"}
+          {role === "expert" ? "Uzman olarak kayıt ol" : "Kayıt ol"}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Button>
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-600">
-        Zaten hesabÄ±n var mÄ±?{" "}
+        Zaten hesabın var mı?{" "}
         <Link
           href="/giris"
           className="rounded font-medium text-brand-900 underline-offset-4 transition-colors hover:text-brand-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
         >
-          GiriÅŸ yap
+          Giriş yap
         </Link>
       </p>
       {role === "customer" ? (
         <p className="mt-2 text-center text-sm text-slate-600">
-          Uzman mÄ±sÄ±n?{" "}
+          Uzman mısın?{" "}
           <button
             type="button"
             onClick={() => {
@@ -658,7 +656,7 @@ export function RegisterForm({
             }}
             className="rounded font-medium text-accent-700 underline-offset-4 transition-colors hover:text-accent-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
           >
-            Uzman olarak kayÄ±t ol
+            Uzman olarak kayıt ol
           </button>
         </p>
       ) : null}
